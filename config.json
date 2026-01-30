@@ -1,0 +1,147 @@
+{
+  "skill": {
+    "name": "Attio Generic Enhanced",
+    "version": "1.0.0",
+    "description": "Enhanced Attio functionality with batch operations, improved error handling, data validation, enrichment functions, and robust task management",
+    "author": "Gameye Sales Team",
+    "website": "https://gameye.gg",
+    "license": "Proprietary"
+  },
+  "features": {
+    "batch_operations": {
+      "enabled": true,
+      "default_chunk_size": 50,
+      "max_chunk_size": 100,
+      "async_processing": true,
+      "progress_tracking": true,
+      "error_isolation": true
+    },
+    "error_handling": {
+      "enabled": true,
+      "retry_logic": {
+        "enabled": true,
+        "max_attempts": 3,
+        "exponential_backoff": true,
+        "rate_limit_detection": true
+      },
+      "connection_failures": {
+        "enabled": true,
+        "retry_on_failure": true
+      }
+    },
+    "data_validation": {
+      "enabled": true,
+      "validation_rules": {
+        "email_format": true,
+        "required_fields": true,
+        "data_types": true,
+        "custom_rules": true
+      }
+    },
+    "enrichment": {
+      "enabled": true,
+      "sources": [
+        "public_apis",
+        "social_profiles",
+        "company_databases",
+        "domain_lookup"
+      ]
+    },
+    "task_management": {
+      "enabled": true,
+      "lifecycle_management": true,
+      "status_tracking": true,
+      "result_persistence": true,
+      "metadata_storage": true
+    }
+  },
+  "functions": {
+    "batch_create_records": {
+      "name": "Batch Create Records",
+      "description": "Create multiple records efficiently with chunked processing",
+      "parameters": [
+        {
+          "name": "object_type",
+          "type": "string",
+          "description": "Type of object to create (companies, people, deals, etc.)"
+        },
+        {
+          "name": "data",
+          "type": "array",
+          "description": "Array of record data to create"
+        },
+        {
+          "name": "chunk_size",
+          "type": "integer",
+          "description": "Number of records to process in each chunk",
+          "default": 50
+        }
+      ]
+    },
+    "validate_crm_data": {
+      "name": "Validate CRM Data",
+      "description": "Validate CRM data against defined rules before processing",
+      "parameters": [
+        {
+          "name": "data",
+          "type": "array",
+          "description": "Data to validate"
+        },
+        {
+          "name": "rules",
+          "type": "object",
+          "description": "Validation rules to apply"
+        }
+      ]
+    },
+    "enrich_contact_data": {
+      "name": "Enrich Contact Data",
+      "description": "Augment contact data with information from external sources",
+      "parameters": [
+        {
+          "name": "contact_id",
+          "type": "string",
+          "description": "ID of the contact to enrich"
+        },
+        {
+          "name": "sources",
+          "type": "array",
+          "description": "Sources to use for enrichment"
+        }
+      ]
+    },
+    "manage_attio_tasks": {
+      "name": "Manage Attio Tasks",
+      "description": "Create, monitor, and retrieve results of long-running tasks",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "string",
+          "enum": ["create", "status", "results", "cancel"],
+          "description": "Operation to perform"
+        },
+        {
+          "name": "task_config",
+          "type": "object",
+          "description": "Configuration for the task"
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "attio_api": {
+      "rate_limit_handling": true,
+      "connection_pooling": true,
+      "async_support": true
+    }
+  },
+  "permissions": {
+    "required_scopes": [
+      "objects:read",
+      "records:write",
+      "lists:read",
+      "notes:write",
+      "tasks:write"
+    ]
+  }
+}
